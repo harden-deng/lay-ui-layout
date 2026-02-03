@@ -1,0 +1,47 @@
+﻿.class-layer-tips-custom {
+    box-shadow: 1px 1px 50px rgba(0, 0, 0, .3)!important;
+}
+
+    .class-layer-tips-custom .layui-layer-content {
+        box-shadow: none;
+        background-color: #fff;
+        padding: 5px 5px;
+    }
+
+    .class-layer-tips-custom {
+        box-shadow: none;
+        background-color: #fff;
+    }
+    .class-layer-tips-custom .layui-layer-title {
+        background-color: #EDEFF2;
+    }
+
+    .class-layer-tips-custom i.layui-layer-TipsB, 
+    .class-layer-tips-custom i.layui-layer-TipsT {
+        left: 5px;
+        border-right-style: solid;
+        border-right-color: #fff;
+    }
+
+        .class-layer-tips-custom i.layui-layer-TipsL,
+        .class-layer-tips-custom i.layui-layer-TipsR {
+            top: 5px;
+            border-bottom-style: solid;
+            border-bottom-color: #fff;
+        }
+
+.class-layer-tips-custom .layui-layer-btn {
+    padding: 5px 10px 10px;
+}
+
+    .class-layer-tips-custom .layui-layer-btn a {
+        background: #fff;
+        border-color: #E9E7E7;
+        color: #333;
+    }
+
+    .class-layer-tips-custom .layui-layer-btn .layui-layer-btn0 {
+        border-color: #FA584D;
+        background-color: #FA584D;
+        color: #fff;
+    }

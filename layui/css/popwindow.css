@@ -1,0 +1,19 @@
+﻿body {
+    font-size:12px;
+}
+.layui-form-label {
+    padding:6px 15px;
+}
+.layui-input, .layui-select, .layui-textarea {
+height:32px;
+}
+.layui-form-item {
+margin-bottom:4px;
+}
+.layui-elem-field legend {
+font-size:14px;
+}
+
+.layui-table td, .layui-table th {
+    font-size: 12px;
+}

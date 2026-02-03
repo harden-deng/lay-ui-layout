@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城投公路集团业财通 - 导航菜单</title>
+    <link rel="stylesheet" href="layui/css/layui.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .layui-layout-admin {
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 顶部样式 */
+        .layui-header {
+            background-color: #fff !important;
+            height: 60px;
+            line-height: 60px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .layui-logo {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 220px;
+            height: 60px;
+            line-height: 60px;
+            text-align: center;
+            color: #333;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #fff !important;
+            border-right: 1px solid #e6e6e6;
+        }
+
+        .layui-logo img {
+            height: 40px;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .layui-layout-left {
+            margin-left: 220px;
+        }
+
+        .layui-layout-left .layui-nav-item {
+            margin-right: 10px;
+        }
+
+        .layui-layout-left .layui-nav-item a {
+            color: #333;
+            font-size: 18px;
+            padding: 0 15px;
+        }
+
+        .layui-layout-left .layui-nav-item a:hover {
+            background-color: #f5f5f5;
+        }
+
+        /* 侧边栏样式 */
+        .layui-side {
+            position: fixed;
+            left: 0;
+            top: 60px;
+            bottom: 0;
+            width: 220px;
+            background-color: #1A2330;
+            transition: width 0.3s ease;
+            overflow: hidden;
+            z-index: 999;
+        }
+
+        .layui-side.pear-nav-mini {
+            width: 60px;
+        }
+
+        .layui-side-scroll {
+            height: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            width: 100% !important;
+        }
+
+        /* 菜单样式 */
+        .pear-nav-tree {
+            background-color: transparent;
+            border: none;
+        }
+
+        .pear-nav-tree .layui-nav-item {
+            border-bottom: none;
+        }
+
+        .pear-nav-tree .layui-nav-item>a {
+            height: 46px;
+            line-height: 46px;
+            padding: 0 20px;
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s;
+        }
+
+        .pear-nav-tree .layui-nav-item>a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .pear-nav-tree .layui-nav-item.layui-this>a {
+            color: #5FB878;
+            background-color: rgba(95, 184, 120, 0.1);
+        }
+
+        .pear-nav-tree .layui-nav-item>a i {
+            margin-right: 10px;
+            font-size: 16px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .pear-nav-mini .pear-nav-tree .layui-nav-item>a i {
+            margin-right: 0px;
+            font-size: 28px;
+            width: 38px;
+            text-align: center;
+            line-height: 38px;
+            vertical-align: middle;
+        }
+
+
+        .pear-nav-tree .layui-nav-item > a span {
+            transition: opacity 0.3s;
+        }
+        /* 文字样式 - 展开状态：正常显示 */
+        /* .pear-nav-tree .layui-nav-item>a span {
+            white-space: nowrap;
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 0.3s ease, transform 0.3s ease, font-size 0.3s ease;
+            font-size: 14px;
+            line-height: 46px;
+        } */
+
+        /* 折叠状态下的菜单样式 */
+        .pear-nav-mini .pear-nav-tree .layui-nav-item>a {
+            padding: 0;
+            text-align: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .pear-nav-mini .pear-nav-tree .layui-nav-item>a:hover {
+            color: #fff !important;
+        }
+
+        .pear-nav-mini .pear-nav-tree .layui-nav-item>a i {
+            margin-right: 0;
+        }
+
+        /* 1. 定义淡入动画关键帧 */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .pear-nav-mini .pear-nav-tree .layui-nav-item>a span {
+            white-space: normal;
+            word-break: break-all;
+            word-wrap: break-word;
+            font-size: 12px !important;
+            line-height: 1.2 !important;
+            max-width: 50px;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        /* 子菜单样式 */
+        .pear-nav-tree .layui-nav-child {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 0;
+        }
+
+        .pear-nav-tree .layui-nav-child dd {
+            margin: 0;
+        }
+
+        .pear-nav-tree .layui-nav-child dd>a {
+            height: 40px;
+            line-height: 40px;
+            padding-left: 50px;
+            color: rgba(255, 255, 255, 0.7);
+            transition: all 0.3s;
+        }
+
+        .pear-nav-tree .layui-nav-child dd>a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
+
+        .pear-nav-tree .layui-nav-child dd.layui-this>a {
+            color: #5FB878;
+            background-color: rgba(95, 184, 120, 0.1);
+        }
+
+        .pear-nav-tree .layui-nav-child dd>a i {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        /* 三级菜单样式 */
+        .pear-nav-tree .layui-nav-child .layui-nav-child {
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .pear-nav-tree .layui-nav-child .layui-nav-child dd>a {
+            padding-left: 70px;
+        }
+
+        /* 折叠状态下默认隐藏子菜单 */
+        .pear-nav-mini .layui-nav-item .layui-nav-child {
+            display: none !important;
+        }
+
+        /* 折叠状态下的悬浮菜单 - 二级菜单 */
+        .pear-nav-mini .layui-nav-item .layui-nav-child {
+            position: fixed;
+            background-color: #1A2330;
+            min-width: 180px;
+            box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+            padding: 8px 0;
+            opacity: 0;
+            visibility: hidden;
+            /* transition: opacity 0.2s ease, visibility 0.2s ease; */
+            transition: none;
+            z-index: 1001;
+            left: 0;
+            top: 0;
+            display: block !important;
+        }
+
+        .pear-nav-mini .layui-nav-child.layui-nav-hover {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pear-nav-mini .layui-nav-child dd>a {
+            padding-left: 20px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        /* 折叠状态下三级菜单的悬浮样式 */
+        .pear-nav-mini .layui-nav-child .layui-nav-child {
+            position: fixed;
+            background-color: #1A2330;
+            min-width: 180px;
+            box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+            padding: 8px 0;
+            opacity: 0;
+            visibility: hidden;
+            /* transition: opacity 0.2s ease, visibility 0.2s ease; */
+            transition: none;
+            z-index: 1002;
+            left: 0;
+            top: 0;
+            display: block !important;
+        }
+
+        .pear-nav-mini .layui-nav-child .layui-nav-child.layui-nav-hover {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pear-nav-mini .layui-nav-child .layui-nav-child dd>a {
+            padding-left: 20px;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        /* 折叠状态下隐藏展开状态 */
+        .pear-nav-mini .layui-nav-itemed>a {
+            background-color: transparent !important;
+        }
+
+        .pear-nav-mini .layui-nav-itemed .layui-nav-child {
+            display: none !important;
+        }
+
+        /* 主内容区域 */
+        .layui-body {
+            margin-left: 220px;
+            margin-top: 60px;
+            padding: 20px;
+            overflow: auto;
+            transition: margin-left 0.3s ease;
+        }
+
+        .layui-side.pear-nav-mini~.layui-body {
+            margin-left: 60px;
+        }
+
+        /* 页脚 */
+        .layui-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            background-color: #f5f5f5;
+            border-top: 1px solid #e6e6e6;
+            z-index: 998;
+        }
+
+        .layui-side.pear-nav-mini~.layui-footer {
+            margin-left: 60px;
+        }
+
+
+
+        .layui-nav-tree {
+            width: 100% !important;
+        }
+
+        .pear-nav-mini .layui-nav-item>a {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            height: auto !important;
+
+        }
+
+        .pear-nav-mini .layui-nav-item>a i.layui-icon-down {
+            display: none !important;
+        }
+
+        .pear-nav-mini .layui-nav-item>a i.layui-nav-more {
+            display: none !important;
+        }
+
+        .pear-nav-mini .pear-nav-tree .layui-nav-item>a {
+            height: auto !important;
+            line-height: 30px;
+            padding: 15px 10px !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.3s !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 布局框架 -->
+    <div class="layui-layout layui-layout-admin">
+        <!-- 顶部样式 -->
+        <div class="layui-header">
+            <!-- 菜单顶部 -->
+            <div class="layui-logo">
+                <span class="title">城投</span>
+            </div>
+            <!-- 顶部左侧功能 -->
+            <ul class="layui-nav layui-layout-left">
+                <li class="layui-nav-item collapse">
+                    <a href="javascript:;" class="layui-icon layui-icon-shrink-right"></a>
+                </li>
+                <li class="layui-nav-item refresh">
+                    <a href="javascript:;" class="layui-icon layui-icon-refresh-1"></a>
+                </li>
+            </ul>
+            <!-- 顶部右侧菜单 -->
+            <ul class="layui-nav layui-layout-right">
+                <li class="layui-nav-item">
+                    <div style="padding: 10px; text-align:right;">
+                        <div style="line-height: 1.2;">您好,系统管理员</div>
+                        <div style="line-height: 1.2; text-align: center; margin-top: 2px;">科技信息部</div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 侧边区域 -->
+        <div class="layui-side layui-bg-black pear-nav-mini">
+            <!-- 菜单内容 -->
+            <div class="layui-side-scroll">
+                <div id="side"></div>
+            </div>
+        </div>
+
+        <!-- 视图页面 -->
+        <div class="layui-body">
+            <!-- 内容页面 -->
+            <div id="content">
+                <h2>主内容区域</h2>
+                <p>这里是主内容区域，可以放置各种内容。</p>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="layui-footer layui-text">
+            <div>© 2024 城投公路集团业财通</div>
+        </div>
+    </div>
+
+    <script src="layui/layui.js"></script>
+    <script>
+        layui.use(['element', 'jquery'], function () {
+            var element = layui.element;
+            var $ = layui.$;
+
+            // 模拟菜单数据（实际应该从服务器获取）
+            var menuData = [
+                {
+                    id: '1',
+                    title: '数据填报',
+                    icon: 'layui-icon layui-icon-file',
+                    type: 1,
+                    href: '/Admin/DataEntry',
+                    openType: '_iframe'
+                },
+                {
+                    id: '2',
+                    title: '数据共享和分析',
+                    icon: 'layui-icon layui-icon-chart',
+                    type: 0,
+                    children: [
+                        {
+                            id: '2-1',
+                            title: '数据分析',
+                            icon: 'layui-icon layui-icon-chart-screen',
+                            type: 1,
+                            href: '/Admin/DataAnalysis',
+                            openType: '_iframe'
+                        },
+                        {
+                            id: '2-2',
+                            title: '数据共享',
+                            icon: 'layui-icon layui-icon-share',
+                            type: 0,
+                            children: [
+                                {
+                                    id: '2-2-1',
+                                    title: '数据共享设置',
+                                    icon: 'layui-icon layui-icon-set',
+                                    type: 1,
+                                    href: '/Admin/DataShareSettings',
+                                    openType: '_iframe'
+                                },
+                                {
+                                    id: '2-2-2',
+                                    title: '共享权限管理',
+                                    icon: 'layui-icon layui-icon-user',
+                                    type: 1,
+                                    href: '/Admin/SharePermission',
+                                    openType: '_iframe'
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    id: '3',
+                    title: '业财转化报表',
+                    icon: 'layui-icon layui-icon-table',
+                    type: 0,
+                    children: [
+                        {
+                            id: '3-1',
+                            title: '现金收支表',
+                            icon: 'layui-icon layui-icon-rmb',
+                            type: 0,
+                            children: [
+                                {
+                                    id: '3-1-1',
+                                    title: '月度现金收支表',
+                                    icon: 'layui-icon layui-icon-date',
+                                    type: 1,
+                                    href: '/Admin/MonthlyCashFlow',
+                                    openType: '_iframe'
+                                },
+                                {
+                                    id: '3-1-2',
+                                    title: '年度现金收支表',
+                                    icon: 'layui-icon layui-icon-calendar',
+                                    type: 1,
+                                    href: '/Admin/AnnualCashFlow',
+                                    openType: '_iframe'
+                                }
+                            ]
+                        },
+                        {
+                            id: '3-2',
+                            title: '资产负债表',
+                            icon: 'layui-icon layui-icon-chart',
+                            type: 1,
+                            href: '/Admin/BalanceSheet',
+                            openType: '_iframe'
+                        }
+                    ]
+                },
+                {
+                    id: '4',
+                    title: '管理分析报表',
+                    icon: 'layui-icon layui-icon-chart-screen',
+                    type: 0,
+                    children: [
+                        {
+                            id: '4-1',
+                            title: '财务报表',
+                            icon: 'layui-icon layui-icon-file',
+                            type: 1,
+                            href: '/Admin/FinancialReport',
+                            openType: '_iframe'
+                        },
+                        {
+                            id: '4-2',
+                            title: '分析报表',
+                            icon: 'layui-icon layui-icon-chart',
+                            type: 1,
+                            href: '/Admin/AnalysisReport',
+                            openType: '_iframe'
+                        }
+                    ]
+                },
+                {
+                    id: '5',
+                    title: '用款审批',
+                    icon: 'layui-icon layui-icon-edit',
+                    type: 1,
+                    href: '/Admin/PaymentApproval',
+                    openType: '_iframe'
+                },
+                {
+                    id: '6',
+                    title: '数据管理',
+                    icon: 'layui-icon layui-icon-list',
+                    type: 0,
+                    children: [
+                        {
+                            id: '6-1',
+                            title: '数据导入',
+                            icon: 'layui-icon layui-icon-upload',
+                            type: 1,
+                            href: '/Admin/DataImport',
+                            openType: '_iframe'
+                        },
+                        {
+                            id: '6-2',
+                            title: '数据导出',
+                            icon: 'layui-icon layui-icon-download-circle',
+                            type: 1,
+                            href: '/Admin/DataExport',
+                            openType: '_iframe'
+                        }
+                    ]
+                },
+                {
+                    id: '7',
+                    title: '系统设置',
+                    icon: 'layui-icon layui-icon-set',
+                    type: 0,
+                    children: [
+                        {
+                            id: '7-1',
+                            title: '用户管理',
+                            icon: 'layui-icon layui-icon-user',
+                            type: 0,
+                            children: [
+                                {
+                                    id: '7-1-1',
+                                    title: '用户列表',
+                                    icon: 'layui-icon layui-icon-list',
+                                    type: 1,
+                                    href: '/Admin/UserList',
+                                    openType: '_iframe'
+                                },
+                                {
+                                    id: '7-1-2',
+                                    title: '角色管理',
+                                    icon: 'layui-icon layui-icon-group',
+                                    type: 1,
+                                    href: '/Admin/RoleManagement',
+                                    openType: '_iframe'
+                                }
+                            ]
+                        },
+                        {
+                            id: '7-2',
+                            title: '权限设置',
+                            icon: 'layui-icon layui-icon-password',
+                            type: 1,
+                            href: '/Admin/PermissionSettings',
+                            openType: '_iframe'
+                        }
+                    ]
+                }
+            ];
+
+            // 递归渲染子菜单
+            function renderChildMenu(children) {
+                if (!children || children.length === 0) {
+                    return '';
+                }
+                var html = '<dl class="layui-nav-child">';
+                $.each(children, function (i, item) {
+                    html += '<dd>';
+                    var href = item.type === 1 ? (item.href || 'javascript:;') : 'javascript:;';
+                    var className = item.type === 1 ? 'site-demo-active' : '';
+
+                    html += '<a href="' + href + '" ';
+                    html += 'menu-type="' + item.type + '" ';
+                    html += 'menu-id="' + item.id + '" ';
+                    if (item.type === 1) {
+                        html += 'menu-title="' + item.title + '" ';
+                        html += 'menu-url="' + (item.href || '') + '" ';
+                        html += 'menu-open-type="' + (item.openType || '_iframe') + '" ';
+                        html += 'class="' + className + '" ';
+                    }
+                    html += '>';
+                    html += '<i class="' + item.icon + '"></i>';
+                    html += '<span>' + item.title + '</span>';
+                    html += '</a>';
+
+                    // 递归渲染子菜单
+                    html += renderChildMenu(item.children);
+                    html += '</dd>';
+                });
+                html += '</dl>';
+                return html;
+            }
+
+            // 渲染菜单
+            function renderMenu(data) {
+                var html = '<ul class="layui-nav layui-nav-tree pear-nav-tree" lay-filter="side-menu">';
+                $.each(data, function (i, item) {
+                    var isOpen = i === 0; // 默认打开第一个菜单
+                    html += '<li class="layui-nav-item' + (isOpen ? ' layui-nav-itemed' : '') + '">';
+
+                    var href = item.type === 1 ? (item.href || 'javascript:;') : 'javascript:;';
+                    var className = item.type === 1 ? 'site-demo-active' : '';
+
+                    html += '<a href="' + href + '" ';
+                    html += 'menu-type="' + item.type + '" ';
+                    html += 'menu-id="' + item.id + '" ';
+                    if (item.type === 1) {
+                        html += 'menu-title="' + item.title + '" ';
+                        html += 'menu-url="' + (item.href || '') + '" ';
+                        html += 'menu-open-type="' + (item.openType || '_iframe') + '" ';
+                        html += 'class="' + className + '" ';
+                    }
+                    html += '>';
+                    html += '<i class="' + item.icon + '"></i>';
+                    html += '<span>' + item.title + '</span>';
+                    html += '</a>';
+
+                    // 渲染子菜单
+                    html += renderChildMenu(item.children);
+                    html += '</li>';
+                });
+                html += '</ul>';
+                $('#side').html(html);
+
+                // 初始化 element
+                element.init();
+
+                // 绑定菜单点击事件
+                bindMenuClick();
+
+                // 绑定折叠/展开功能
+                bindCollapse();
+
+                // 绑定折叠状态下的悬浮菜单
+                bindHoverMenu();
+
+                // 禁用折叠状态下的菜单展开/折叠
+                $('body').on('click', '.pear-nav-mini .layui-nav-item > a', function (e) {
+                    // 如果是目录类型（type=0），阻止默认行为
+                    if ($(this).attr('menu-type') === '0') {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        return false;
+                    }
+                });
+            }
+
+            // 绑定菜单点击事件
+            function bindMenuClick() {
+                $('body').on('click', '#side .site-demo-active', function () {
+                    var $this = $(this);
+                    var menuId = $this.attr('menu-id');
+                    var menuTitle = $this.attr('menu-title');
+                    var menuUrl = $this.attr('menu-url');
+                    var openType = $this.attr('menu-open-type');
+
+                    // 移除其他激活状态
+                    $('#side .site-demo-active').parent().removeClass('layui-this');
+                    // 添加当前激活状态
+                    $this.parent().addClass('layui-this');
+
+                    // 根据打开类型处理
+                    if (openType === '_iframe' && menuUrl) {
+                        // 在内容区域显示
+                        $('#content').html('<iframe src="' + menuUrl + '" style="width:100%;height:100%;border:none;"></iframe>');
+                    } else if (openType === '_blank' && menuUrl) {
+                        window.open(menuUrl);
+                    }
+
+                    console.log('菜单点击:', menuTitle, menuUrl);
+                });
+            }
+
+            // 保存展开的菜单项
+            var activeMenus = null;
+
+            // 绑定折叠/展开功能
+            function bindCollapse() {
+                $('.collapse').on('click', function () {
+                    var $side = $('.layui-side');
+                    if ($side.hasClass('pear-nav-mini')) {
+                        // 展开
+                        $side.removeClass('pear-nav-mini');
+                        $side.animate({ width: '220px' }, 300);
+                        $('.layui-logo').animate({ width: '220px' }, 300);
+                        $('.layui-layout-left').animate({ marginLeft: '220px' }, 300);
+
+                        // 恢复之前展开的菜单项
+                        if (activeMenus) {
+                            activeMenus.each(function () {
+                                $(this).parent().addClass('layui-nav-itemed');
+                            });
+                        }
+
+                        bindHoverMenu(false);
+                    } else {
+                        // 保存当前展开的菜单项
+                        activeMenus = $('#side .layui-nav-itemed > a');
+
+                        // 折叠
+                        $side.addClass('pear-nav-mini');
+                        $side.animate({ width: '80px' }, 300);
+                        $('.layui-logo').animate({ width: '80px' }, 300);
+                        $('.layui-layout-left').animate({ marginLeft: '80px' }, 300);
+
+                        // 关闭所有展开的菜单项
+                        $('#side .layui-nav-itemed').removeClass('layui-nav-itemed');
+
+                        bindHoverMenu(true);
+                    }
+                });
+            }
+
+            // 绑定折叠状态下的悬浮菜单
+            function bindHoverMenu(enable) {
+                if (enable === undefined) {
+                    enable = $('.layui-side').hasClass('pear-nav-mini');
+                }
+
+                // 移除之前的事件
+                $('#side .layui-nav-item').off('mouseenter mouseleave');
+                $('#side dd').off('mouseenter mouseleave');
+                $('#side .layui-nav-child').off('mouseenter mouseleave');
+
+                if (enable) {
+                    var navItem = '#side .layui-nav-item';
+                    var navChildDd = navItem + ' .layui-nav-child dd';
+
+                    // 一级菜单项的悬浮事件
+                    $(navItem).on('mouseenter', function () {
+                        var $this = $(this);
+                        var $child = $this.children('.layui-nav-child');
+
+                        if ($child.length > 0) {
+                            // 隐藏其他一级菜单的悬浮菜单
+                            $this.siblings().find('.layui-nav-child')
+                                .removeClass('layui-nav-hover')
+                                .css({
+                                    left: 0,
+                                    top: 0
+                                });
+
+                            // 显示当前悬浮菜单
+                            $child.addClass('layui-nav-hover');
+
+                            // 计算位置
+                            var height = $(window).height();
+                            var topLength = $this.offset().top;
+                            var thisHeight = $child.height();
+
+                            // 如果菜单超出屏幕底部，调整位置
+                            if ((thisHeight + topLength) > height) {
+                                topLength = height - thisHeight - 10;
+                            }
+
+                            // 计算左侧位置（一级菜单右侧）
+                            var left = $this.offset().left + 84;
+
+                            // 设置位置
+                            $child.offset({
+                                top: topLength,
+                                left: left
+                            });
+                        }
+                    });
+
+                    // 二级菜单项的悬浮事件（显示三级菜单）
+                    $(navChildDd).on('mouseenter', function () {
+                        var $this = $(this);
+                        var $child = $this.children('.layui-nav-child');
+
+                        if ($child.length > 0) {
+                            // 隐藏同级其他二级菜单项的三级菜单
+                            $this.siblings().find('.layui-nav-child')
+                                .removeClass('layui-nav-hover')
+                                .css({
+                                    left: 0,
+                                    top: 0
+                                });
+
+                            // 显示当前三级菜单
+                            $child.addClass('layui-nav-hover');
+
+                            // 计算位置
+                            var height = $(window).height();
+                            var topLength = $this.offset().top;
+                            var thisHeight = $child.height();
+
+                            // 如果菜单超出屏幕底部，调整位置
+                            if ((thisHeight + topLength) > height) {
+                                topLength = height - thisHeight - 10;
+                            }
+
+                            // 计算左侧位置（二级菜单右侧）
+                            var $secondMenu = $this.closest('.layui-nav-child');
+                            var left = $secondMenu.offset().left + $secondMenu.outerWidth();
+
+                            // 设置位置
+                            $child.offset({
+                                top: topLength,
+                                left: left
+                            });
+                        }
+                    });
+
+                    // 鼠标离开事件 - 一级菜单项
+                    $(navItem).on('mouseleave', function () {
+                        var $this = $(this);
+                        setTimeout(function () {
+                            // 检查鼠标是否还在菜单区域内
+                            var isInMenuArea = $this.is(':hover') ||
+                                $this.find('.layui-nav-child').is(':hover');
+                            if (!isInMenuArea) {
+                                $this.find('.layui-nav-child')
+                                    .removeClass('layui-nav-hover')
+                                    .css({
+                                        left: 0,
+                                        top: 0
+                                    });
+                            }
+                        }, 100);
+                    });
+
+                    // 二级菜单的悬浮事件 - 保持显示
+                    $('#side .layui-nav-child').on('mouseenter', function () {
+                        $(this).addClass('layui-nav-hover');
+                    });
+
+                    // 二级菜单的鼠标离开事件
+                    $('#side .layui-nav-child').on('mouseleave', function () {
+                        var $this = $(this);
+                        setTimeout(function () {
+                            var isInMenuArea = $this.is(':hover') ||
+                                $this.find('.layui-nav-child').is(':hover') ||
+                                $this.closest('.layui-nav-item').is(':hover');
+                            if (!isInMenuArea) {
+                                $this.removeClass('layui-nav-hover')
+                                    .css({
+                                        left: 0,
+                                        top: 0
+                                    });
+                            }
+                        }, 100);
+                    });
+
+                    // 鼠标离开事件 - 二级菜单项
+                    $(navChildDd).on('mouseleave', function () {
+                        var $this = $(this);
+                        var $child = $this.children('.layui-nav-child');
+                        if ($child.length > 0) {
+                            setTimeout(function () {
+                                var isInMenuArea = $child.is(':hover') ||
+                                    $this.is(':hover') ||
+                                    $this.closest('.layui-nav-child').is(':hover');
+                                if (!isInMenuArea) {
+                                    $child.removeClass('layui-nav-hover')
+                                        .css({
+                                            left: 0,
+                                            top: 0
+                                        });
+                                }
+                            }, 100);
+                        }
+                    });
+
+                    // 三级菜单的悬浮事件 - 保持显示
+                    $('#side .layui-nav-child .layui-nav-child').on('mouseenter', function () {
+                        $(this).addClass('layui-nav-hover');
+                    });
+
+                    // 三级菜单的鼠标离开事件
+                    $('#side .layui-nav-child .layui-nav-child').on('mouseleave', function () {
+                        var $this = $(this);
+                        setTimeout(function () {
+                            var isInMenuArea = $this.is(':hover') ||
+                                $this.closest('dd').is(':hover') ||
+                                $this.closest('.layui-nav-child').is(':hover');
+                            if (!isInMenuArea) {
+                                $this.removeClass('layui-nav-hover')
+                                    .css({
+                                        left: 0,
+                                        top: 0
+                                    });
+                            }
+                        }, 100);
+                    });
+                }
+            }
+
+            // 初始化菜单
+            renderMenu(menuData);
+
+            // 初始化侧边栏为折叠状态
+            var $side = $('.layui-side');
+            $side.css({ width: '80px' });
+            $('.layui-logo').css({ width: '80px' });
+            $('.layui-layout-left').css({ marginLeft: '0px' });
+            bindHoverMenu(true); // 启用折叠状态下的悬浮菜单
+
+        });
+    </script>
+</body>
+
+</html>
